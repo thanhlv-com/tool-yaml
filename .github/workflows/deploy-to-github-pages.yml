@@ -33,7 +33,7 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           to: ${{ vars.TELEGRAM_CHAT_ID }}
           thread-id: ${{ vars.MESSAGE_THREAD_ID_DEPLOY_THANHLV_BLOG }}
-          message: "🚀 Build json-tools.thanhlv.com with build number: ${{ github.run_number }}, Start"
+          message: "🚀 Build yaml-tools.thanhlv.com with build number: ${{ github.run_number }}, Start"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -46,16 +46,16 @@ jobs:
           path: |
             ~/.npm
             node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}}}
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.yaml') }}}}
           restore-keys: |
-            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }} }}
+            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.yaml') }} }}
       - name: Send Telegram Message - Install deps
         uses: cbrgm/telegram-github-action@v1
         with:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           to: ${{ vars.TELEGRAM_CHAT_ID }}
           thread-id: ${{ vars.MESSAGE_THREAD_ID_DEPLOY_THANHLV_BLOG }}
-          message: "Build json-tools.thanhlv.com with build number: ${{ github.run_number }}, Install deps"
+          message: "Build yaml-tools.thanhlv.com with build number: ${{ github.run_number }}, Install deps"
 
       - name: Install deps
         run: npm ci
@@ -66,7 +66,7 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           to: ${{ vars.TELEGRAM_CHAT_ID }}
           thread-id: ${{ vars.MESSAGE_THREAD_ID_DEPLOY_THANHLV_BLOG }}
-          message: "Build json-tools.thanhlv.com with build number: ${{ github.run_number }}, Build html"
+          message: "Build yaml-tools.thanhlv.com with build number: ${{ github.run_number }}, Build html"
 
       - name: Build app
         run: npm run build
@@ -80,7 +80,7 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           to: ${{ vars.TELEGRAM_CHAT_ID }}
           thread-id: ${{ vars.MESSAGE_THREAD_ID_DEPLOY_THANHLV_BLOG }}
-          message: "Build json-tools.thanhlv.com with build number: ${{ github.run_number }}, Deploy to GitHub Pages"
+          message: "Build yaml-tools.thanhlv.com with build number: ${{ github.run_number }}, Deploy to GitHub Pages"
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
@@ -96,4 +96,4 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           to: ${{ vars.TELEGRAM_CHAT_ID }}
           thread-id: ${{ vars.MESSAGE_THREAD_ID_DEPLOY_THANHLV_BLOG }}
-          message: "❌ Build json-tools.thanhlv.com with build number: ${{ github.run_number }} failed. Check GitHub Actions logs."
+          message: "❌ Build yaml-tools.thanhlv.com with build number: ${{ github.run_number }} failed. Check GitHub Actions logs."
