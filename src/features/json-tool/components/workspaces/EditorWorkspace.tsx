@@ -198,13 +198,27 @@ function applyArrayCountWidgets(
   }
 
   const hints = collectValueHints(model.getValue(), language);
-  const widgets: ArrayHintWidget[] = hints.map((hint, index) => {
+  const hintsByLine = new Map<number, ValueHint[]>();
+
+  hints.forEach((hint) => {
     const lineNumber = model.getPositionAt(Math.max(0, hint.offset)).lineNumber;
+    const lineHints = hintsByLine.get(lineNumber) ?? [];
+    lineHints.push(hint);
+    hintsByLine.set(lineNumber, lineHints);
+  });
+
+  const widgets: ArrayHintWidget[] = Array.from(hintsByLine.entries()).map(([lineNumber, lineHints], index) => {
     const maxColumn = model.getLineMaxColumn(lineNumber);
     const id = `array-hint-${language}-${lineNumber}-${index}`;
     const domNode = document.createElement('span');
     domNode.className = 'json-array-count-widget';
-    domNode.textContent = ` ${hint.path} type: ${hint.typeLabel}${hint.detail ? ` ${hint.detail}` : ''}`;
+
+    const visibleHints = lineHints
+      .slice(0, 3)
+      .map((hint) => `${hint.path} type: ${hint.typeLabel}${hint.detail ? ` ${hint.detail}` : ''}`)
+      .join('  |  ');
+    const hiddenHintCount = lineHints.length - 3;
+    domNode.textContent = ` ${visibleHints}${hiddenHintCount > 0 ? `  +${hiddenHintCount} more` : ''}`;
 
     const widget: ArrayHintWidget = {
       id,
