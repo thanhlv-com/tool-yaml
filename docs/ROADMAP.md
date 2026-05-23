@@ -1,4 +1,4 @@
-# JSON Dev Tool - Feature Roadmap (Code-First)
+# YAML Dev Tool - Feature Roadmap (Code-First)
 
 Roadmap này được viết từ trạng thái code hiện tại. Mục tiêu là giữ backlog thực dụng và tránh drift docs.
 
@@ -9,9 +9,9 @@ Roadmap này được viết từ trạng thái code hiện tại. Mục tiêu l
 - Local persistence `json-dev-tool.state.v2` (mode cuối, options, state theo mode).
 - Share URL theo mode (`?share=...`) + restore dữ liệu theo payload.
 - Workspace History (undo/redo/save snapshot/restore snapshot).
-- JSON Diff report chi tiết theo path và fallback UI cho mobile.
+- YAML Diff report chi tiết theo path và fallback UI cho mobile.
 - JSON Merge với summary thống kê merge.
-- JSON Patch generate/apply (RFC 6902).
+- Patch generate/apply (RFC 6902).
 - Schema tooling: generate, mock data, validate theo nhiều draft + custom keywords + imported schemas.
 - CSV converter 2 chiều với options delimiter/header/quote/escape.
 - Pipeline transform steps và Privacy masking rules.

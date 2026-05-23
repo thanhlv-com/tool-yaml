@@ -35,12 +35,12 @@ export function PipelineWorkspace({
       <section className="flex min-h-[240px] xl:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] xl:border-b-0 xl:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
           <span>PIPELINE_INPUT</span>
-          <span>JSON</span>
+          <span>YAML</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={input}
             onChange={(value) => onInputChange(value || '')}
@@ -63,12 +63,12 @@ export function PipelineWorkspace({
       <section className="flex min-h-[240px] xl:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] xl:border-b-0 xl:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
           <span>PIPELINE_STEPS</span>
-          <span>JSON ARRAY</span>
+          <span>YAML ARRAY</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={pipelineStepsInput}
             onChange={(value) => onPipelineStepsInputChange(value || '')}

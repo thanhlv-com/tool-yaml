@@ -62,7 +62,7 @@ export function MergeActionBar({
         <input
           ref={leftInputRef}
           type="file"
-          accept=".json,.txt"
+          accept=".yaml,.yml,.json,.txt"
           className="hidden"
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -75,7 +75,7 @@ export function MergeActionBar({
         <input
           ref={rightInputRef}
           type="file"
-          accept=".json,.txt"
+          accept=".yaml,.yml,.json,.txt"
           className="hidden"
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -120,7 +120,7 @@ export function MergeActionBar({
           <Copy className="w-3.5 h-3.5" /> Copy
         </button>
         <button
-          onClick={() => onDownload(output, 'merged-result.json')}
+          onClick={() => onDownload(output, 'merged-result.yaml')}
           className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded border border-[#C7D0DB] dark:border-[#333] hover:border-blue-500 bg-[#FFFFFF] dark:bg-[#1F1F21] transition-colors"
         >
           <Download className="w-3.5 h-3.5" /> Down

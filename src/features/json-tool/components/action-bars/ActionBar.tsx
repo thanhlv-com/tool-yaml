@@ -54,12 +54,12 @@ type ActionBarProps = {
 };
 
 function getInputAccept(mode: Exclude<Mode, 'diff' | 'patch' | 'merge'>): string {
-  if (mode === 'convertCsv') return '.json,.csv,.tsv,.txt';
-  if (mode === 'convert') return '.json';
-  if (mode === 'pipeline' || mode === 'privacy') return '.json';
-  if (mode === 'tree') return '.json';
-  if (mode === 'escape') return '.txt,.json';
-  return '.json,.txt';
+  if (mode === 'convertCsv') return '.yaml,.yml,.json,.csv,.tsv,.txt';
+  if (mode === 'convert') return '.yaml,.yml,.json';
+  if (mode === 'pipeline' || mode === 'privacy') return '.yaml,.yml,.json';
+  if (mode === 'tree') return '.yaml,.yml,.json';
+  if (mode === 'escape') return '.txt,.yaml,.yml,.json';
+  return '.yaml,.yml,.json,.txt';
 }
 
 export function ActionBar({
@@ -124,8 +124,8 @@ export function ActionBar({
             : 'Validate';
   const downloadFilename =
     mode === 'convert'
-      ? convertTargetFormat === 'yaml'
-        ? 'result.yaml'
+      ? convertTargetFormat === 'json'
+        ? 'result.json'
         : convertTargetFormat === 'xml'
           ? 'result.xml'
           : convertTargetFormat === 'properties'
@@ -142,16 +142,16 @@ export function ActionBar({
             ? 'pipeline-result.yaml'
             : outputLanguage === 'xml'
               ? 'pipeline-result.xml'
-              : outputLanguage === 'plaintext'
+                : outputLanguage === 'plaintext'
                 ? 'pipeline-result.txt'
-                : 'pipeline-result.json'
+                : 'pipeline-result.yaml'
         : mode === 'privacy'
-          ? 'masked-result.json'
+          ? 'masked-result.yaml'
         : mode === 'schemaMock'
-          ? 'mock-data.json'
+          ? 'mock-data.yaml'
         : mode === 'escape' && outputLanguage === 'plaintext'
           ? 'result.txt'
-          : 'result.json';
+          : 'result.yaml';
 
   return (
     <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between px-3 sm:px-6 py-2 bg-[#F3F5F7] dark:bg-[#1A1A1C] border-b border-[#D8DEE6] dark:border-[#262626] gap-2">
@@ -202,7 +202,7 @@ export function ActionBar({
       <div className="flex flex-wrap items-center gap-2 min-w-0">
         {mode === 'query' && (
           <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
-            <div className="px-2 py-1 bg-[#E6EBF1] dark:bg-[#262626] rounded text-[10px] font-bold text-blue-400 border border-[#C7D0DB] dark:border-[#333]">JSONPath</div>
+            <div className="px-2 py-1 bg-[#E6EBF1] dark:bg-[#262626] rounded text-[10px] font-bold text-blue-400 border border-[#C7D0DB] dark:border-[#333]">YAMLPath</div>
             <input
               type="text"
               value={jsonPath}
@@ -221,7 +221,7 @@ export function ActionBar({
               onChange={(event) => onConvertTargetFormatChange(event.target.value as ConvertTargetFormat)}
               className="bg-[#FFFFFF] dark:bg-[#121214] border border-[#C7D0DB] dark:border-[#333] rounded px-2 py-1 focus:border-blue-500 outline-none"
             >
-              <option value="yaml">YAML</option>
+              <option value="json">JSON</option>
               <option value="xml">XML</option>
               <option value="properties">Properties</option>
               <option value="typescriptDto">TypeScript DTO</option>

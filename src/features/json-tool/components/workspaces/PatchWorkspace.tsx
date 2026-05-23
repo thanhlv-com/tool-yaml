@@ -26,13 +26,13 @@ export function PatchWorkspace({
     <div className="col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-2 min-h-0">
       <section className="flex min-h-[220px] md:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] md:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-          <span>BASE_JSON</span>
+          <span>BASE_YAML</span>
           <span>FOR APPLY</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={patchBaseInput}
             onChange={(value) => onPatchBaseInputChange(value || '')}
@@ -52,13 +52,13 @@ export function PatchWorkspace({
 
       <section className="flex min-h-[220px] md:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626]">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-          <span>TARGET_JSON</span>
+          <span>TARGET_YAML</span>
           <span>FOR GENERATE</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={patchTargetInput}
             onChange={(value) => onPatchTargetInputChange(value || '')}
@@ -84,7 +84,7 @@ export function PatchWorkspace({
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={patchOperationsInput}
             onChange={(value) => onPatchOperationsInputChange(value || '')}
@@ -110,7 +110,7 @@ export function PatchWorkspace({
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={output}
             options={{

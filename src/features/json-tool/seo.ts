@@ -1,10 +1,10 @@
 import { MODE_PATHS } from './modeRoutes';
 import type { Mode } from './types';
 
-const SITE_NAME = 'JSON Dev Tool';
-const SITE_URL = 'https://json-tools.thanhlv.com';
+const SITE_NAME = 'YAML Dev Tool';
+const SITE_URL = 'https://yaml-tools.thanhlv.com';
 const DEFAULT_OG_IMAGE = `${SITE_URL}/pwa-512x512.svg`;
-const PAGE_SCHEMA_ID = 'ld-json-page';
+const PAGE_SCHEMA_ID = 'ld-yaml-page';
 
 type ModeSeoConfig = {
   title: string;
@@ -13,60 +13,60 @@ type ModeSeoConfig = {
 
 const MODE_SEO: Record<Mode, ModeSeoConfig> = {
   format: {
-    title: 'JSON Editor & Validator',
-    description: 'Format, minify, and validate JSON instantly in a fast online editor.',
+    title: 'YAML Editor & Validator',
+    description: 'Format, minify, and validate YAML instantly in a fast online editor.',
   },
   diff: {
-    title: 'JSON Diff Tool',
-    description: 'Compare two JSON documents and inspect detailed path-by-path differences.',
+    title: 'YAML Diff Tool',
+    description: 'Compare two YAML or JSON documents and inspect detailed path-by-path differences.',
   },
   merge: {
-    title: 'JSON Merge Tool',
-    description: 'Merge left and right JSON structures with a clear merge summary.',
+    title: 'YAML Merge Tool',
+    description: 'Merge left and right YAML or JSON structures with a clear merge summary.',
   },
   query: {
-    title: 'JSONPath Query Tool',
-    description: 'Run JSONPath queries to extract and inspect nested JSON values.',
+    title: 'YAMLPath Query Tool',
+    description: 'Run YAMLPath queries to extract and inspect nested YAML values.',
   },
   pipeline: {
-    title: 'JSON Transform Pipeline',
-    description: 'Apply query, set, remove, pick, mask, and convert steps on JSON data.',
+    title: 'YAML Transform Pipeline',
+    description: 'Apply query, set, remove, pick, mask, and convert steps on YAML data.',
   },
   privacy: {
-    title: 'JSON Privacy Masking',
-    description: 'Mask sensitive JSON fields by key names and JSONPath patterns.',
+    title: 'YAML Privacy Masking',
+    description: 'Mask sensitive YAML fields by key names and JSONPath patterns.',
   },
   tree: {
-    title: 'JSON Tree Explorer',
-    description: 'Explore JSON structure with tree navigation, JSON Pointer, and JSONPath.',
+    title: 'YAML Tree Explorer',
+    description: 'Explore YAML structure with tree navigation, JSON Pointer, and JSONPath.',
   },
   convert: {
-    title: 'JSON Converter',
-    description: 'Convert JSON to YAML, XML, Properties, TypeScript DTO, or Java DTO.',
+    title: 'YAML Converter',
+    description: 'Convert YAML to JSON, XML, Properties, TypeScript DTO, or Java DTO.',
   },
   schemaGenerate: {
-    title: 'JSON Schema Generator',
-    description: 'Generate JSON Schema from sample JSON payloads.',
+    title: 'Schema Generator',
+    description: 'Generate JSON Schema from sample YAML payloads.',
   },
   schemaMock: {
-    title: 'JSON Schema Mock Data',
-    description: 'Generate mock JSON data from JSON Schema with configurable row counts.',
+    title: 'Schema Mock Data',
+    description: 'Generate mock YAML data from JSON Schema with configurable row counts.',
   },
   schemaValidate: {
-    title: 'JSON Schema Validator',
-    description: 'Validate JSON against JSON Schema using draft-07, 2019-09, or 2020-12.',
+    title: 'Schema Validator',
+    description: 'Validate YAML against JSON Schema using draft-07, 2019-09, or 2020-12.',
   },
   convertCsv: {
-    title: 'JSON CSV Converter',
-    description: 'Convert JSON to CSV or CSV to JSON with delimiter and quoting options.',
+    title: 'YAML CSV Converter',
+    description: 'Convert YAML/JSON to CSV or CSV to YAML with delimiter and quoting options.',
   },
   escape: {
-    title: 'JSON String Escape Tool',
-    description: 'Escape or unescape JSON string content quickly.',
+    title: 'YAML String Escape Tool',
+    description: 'Escape or unescape structured string content quickly.',
   },
   patch: {
-    title: 'JSON Patch Tool',
-    description: 'Generate and apply RFC 6902 JSON Patch operations.',
+    title: 'Patch Tool',
+    description: 'Generate and apply RFC 6902 patch operations.',
   },
 };
 

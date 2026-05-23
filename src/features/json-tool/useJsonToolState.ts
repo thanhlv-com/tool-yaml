@@ -40,27 +40,100 @@ type MonacoMarker = {
   message: string;
 };
 
-const STORAGE_KEY = 'json-dev-tool.state.v2';
+const STORAGE_KEY = 'yaml-dev-tool.state.v1';
 
-const DEFAULT_JSON_INPUT =
-  '{\n  "tool": "JSON Dev Tool",\n  "version": 1.0,\n  "features": [\n    "Format",\n    "Validate",\n    "Diff",\n    "Query",\n    "YAML"\n  ],\n  "is_awesome": true\n}';
-const DEFAULT_SCHEMA_INPUT =
-  '{\n  "type": "object",\n  "properties": {\n    "tool": { "type": "string" },\n    "version": { "type": "number" }\n  },\n  "required": ["tool", "version"],\n  "additionalProperties": true\n}';
-const DEFAULT_SCHEMA_MOCK_INPUT =
-  '{\n  "type": "object",\n  "properties": {\n    "id": { "type": "integer", "minimum": 1 },\n    "name": { "type": "string", "minLength": 3 },\n    "email": { "type": "string", "format": "email" },\n    "role": { "type": "string", "enum": ["admin", "editor", "viewer"] },\n    "active": { "type": "boolean", "default": true },\n    "tags": {\n      "type": "array",\n      "items": { "type": "string" },\n      "minItems": 1,\n      "maxItems": 3\n    }\n  },\n  "required": ["id", "name", "email"],\n  "additionalProperties": false\n}';
+const DEFAULT_YAML_INPUT = `tool: YAML Dev Tool
+version: 1.0
+features:
+  - Format
+  - Validate
+  - Diff
+  - Query
+  - Convert
+is_awesome: true`;
+const DEFAULT_SCHEMA_INPUT = `type: object
+properties:
+  tool:
+    type: string
+  version:
+    type: number
+required:
+  - tool
+  - version
+additionalProperties: true`;
+const DEFAULT_SCHEMA_MOCK_INPUT = `type: object
+properties:
+  id:
+    type: integer
+    minimum: 1
+  name:
+    type: string
+    minLength: 3
+  email:
+    type: string
+    format: email
+  role:
+    type: string
+    enum:
+      - admin
+      - editor
+      - viewer
+  active:
+    type: boolean
+    default: true
+  tags:
+    type: array
+    items:
+      type: string
+    minItems: 1
+    maxItems: 3
+required:
+  - id
+  - name
+  - email
+additionalProperties: false`;
 const DEFAULT_SCHEMA_IMPORTS_INPUT = '[]';
-const DEFAULT_PATCH_BASE_INPUT = '{\n  "status": "ok",\n  "code": 200\n}';
-const DEFAULT_PATCH_TARGET_INPUT = '{\n  "status": "error",\n  "code": 500,\n  "message": "Failed"\n}';
-const DEFAULT_PATCH_OPERATIONS_INPUT =
-  '[\n  {\n    "op": "replace",\n    "path": "/status",\n    "value": "error"\n  },\n  {\n    "op": "replace",\n    "path": "/code",\n    "value": 500\n  }\n]';
-const DEFAULT_MERGE_LEFT_INPUT =
-  '{\n  "service": {\n    "name": "json-tool",\n    "features": ["format", "diff"],\n    "retries": 2,\n    "enabled": true\n  }\n}';
-const DEFAULT_MERGE_RIGHT_INPUT =
-  '{\n  "service": {\n    "features": ["format", "merge", "schema"],\n    "retries": 5,\n    "timeout": 3000\n  },\n  "meta": {\n    "version": "2.0.0"\n  }\n}';
-const DEFAULT_PIPELINE_STEPS_INPUT =
-  '[\n  {\n    "type": "query",\n    "path": "$.features[*]"\n  },\n  {\n    "type": "convert",\n    "target": "json"\n  }\n]';
-const DEFAULT_PRIVACY_RULES_INPUT =
-  '{\n  "keys": ["password", "token", "authorization", "email", "phone"],\n  "jsonPathPatterns": [],\n  "maskText": "***REDACTED***",\n  "keepStartVisible": 0,\n  "keepEndVisible": 4\n}';
+const DEFAULT_PATCH_BASE_INPUT = `status: ok
+code: 200`;
+const DEFAULT_PATCH_TARGET_INPUT = `status: error
+code: 500
+message: Failed`;
+const DEFAULT_PATCH_OPERATIONS_INPUT = `- op: replace
+  path: /status
+  value: error
+- op: replace
+  path: /code
+  value: 500`;
+const DEFAULT_MERGE_LEFT_INPUT = `service:
+  name: yaml-tool
+  features:
+    - format
+    - diff
+  retries: 2
+  enabled: true`;
+const DEFAULT_MERGE_RIGHT_INPUT = `service:
+  features:
+    - format
+    - merge
+    - schema
+  retries: 5
+  timeout: 3000
+meta:
+  version: 2.0.0`;
+const DEFAULT_PIPELINE_STEPS_INPUT = `- type: query
+  path: $.features[*]
+- type: convert
+  target: json`;
+const DEFAULT_PRIVACY_RULES_INPUT = `keys:
+  - password
+  - token
+  - authorization
+  - email
+  - phone
+jsonPathPatterns: []
+maskText: '***REDACTED***'
+keepStartVisible: 0
+keepEndVisible: 4`;
 
 const DEFAULT_CSV_OPTIONS: CsvOptions = {
   delimiter: ',',
@@ -103,7 +176,7 @@ const ALL_MODES: Mode[] = [
 ];
 
 type PersistedState = {
-  version: 3;
+  version: 4;
   sharedInput: string;
   inputByMode: Record<InputMode, string>;
   syncInputAcrossModes: boolean;
@@ -228,18 +301,18 @@ function createDefaultInputByMode(value: string): Record<InputMode, string> {
 
 function createDefaultPersistedState(): PersistedState {
   return {
-    version: 3,
-    sharedInput: DEFAULT_JSON_INPUT,
-    inputByMode: createDefaultInputByMode(DEFAULT_JSON_INPUT),
+    version: 4,
+    sharedInput: DEFAULT_YAML_INPUT,
+    inputByMode: createDefaultInputByMode(DEFAULT_YAML_INPUT),
     syncInputAcrossModes: true,
     showArrayHints: true,
     historyEnabled: true,
     schemaInput: DEFAULT_SCHEMA_INPUT,
     schemaImportsInput: DEFAULT_SCHEMA_IMPORTS_INPUT,
     output: '',
-    outputLanguage: 'json',
+    outputLanguage: 'yaml',
     convertSourceFormat: null,
-    convertTargetFormat: 'yaml',
+    convertTargetFormat: 'json',
     diffOriginal: DEFAULT_PATCH_BASE_INPUT,
     diffModified: DEFAULT_PATCH_TARGET_INPUT,
     jsonPath: '$.features',
@@ -361,8 +434,57 @@ function isLikelyJsonInput(value: string): boolean {
   return trimmed.startsWith('{') || trimmed.startsWith('[');
 }
 
+function isLikelyStructuredInput(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return false;
+  }
+
+  return (
+    trimmed.startsWith('{') ||
+    trimmed.startsWith('[') ||
+    trimmed.startsWith('---') ||
+    /^[\w-]+\s*:/m.test(trimmed)
+  );
+}
+
+function parseStructuredInput(value: string): unknown {
+  return YAML.parse(value);
+}
+
+function inferStructuredSourceFormat(value: string): ConvertSourceFormat {
+  if (!isLikelyJsonInput(value)) {
+    return 'yaml';
+  }
+
+  try {
+    JSON.parse(value);
+    return 'json';
+  } catch {
+    return 'yaml';
+  }
+}
+
+function stringifyAsYaml(value: unknown, minify = false): string {
+  if (minify) {
+    return YAML.stringify(value, {
+      collectionStyle: 'flow',
+      flowCollectionPadding: false,
+      lineWidth: 0,
+      minContentWidth: 0,
+      simpleKeys: true,
+    });
+  }
+
+  return YAML.stringify(value);
+}
+
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 function isConvertTargetFormat(value: unknown): value is ConvertTargetFormat {
-  return value === 'yaml' || value === 'xml' || value === 'properties' || value === 'typescriptDto' || value === 'javaDto';
+  return value === 'json' || value === 'xml' || value === 'properties' || value === 'typescriptDto' || value === 'javaDto';
 }
 
 function isSchemaDraft(value: unknown): value is SchemaDraft {
@@ -374,12 +496,12 @@ function parseSchemaImportsInput(value: string): unknown {
     return [];
   }
 
-  const parsed = JSON.parse(value);
+  const parsed = parseStructuredInput(value);
   if (Array.isArray(parsed) || (parsed && typeof parsed === 'object')) {
     return parsed;
   }
 
-  throw new Error('Schema imports must be a JSON array or object map');
+  throw new Error('Schema imports must be an array or object map');
 }
 
 function countSchemaImports(value: unknown): number {
@@ -495,7 +617,7 @@ function loadPersistedState(): PersistedState {
       ...defaults.inputByMode,
       ...(parsed.inputByMode ?? {}),
     };
-    if (!inputByMode.schemaMock.trim() || inputByMode.schemaMock === DEFAULT_JSON_INPUT) {
+    if (!inputByMode.schemaMock.trim() || inputByMode.schemaMock === DEFAULT_YAML_INPUT) {
       inputByMode.schemaMock = DEFAULT_SCHEMA_MOCK_INPUT;
     }
     const csvOptions = {
@@ -506,7 +628,7 @@ function loadPersistedState(): PersistedState {
     const lastMode = parsed.lastMode && ALL_MODES.includes(parsed.lastMode) ? parsed.lastMode : 'format';
     const convertTargetFormat =
       parsed.convertTargetFormat &&
-      ['yaml', 'xml', 'properties', 'typescriptDto', 'javaDto'].includes(parsed.convertTargetFormat)
+      ['json', 'xml', 'properties', 'typescriptDto', 'javaDto'].includes(parsed.convertTargetFormat)
         ? (parsed.convertTargetFormat as ConvertTargetFormat)
         : defaults.convertTargetFormat;
     const historyEnabled =
@@ -521,7 +643,7 @@ function loadPersistedState(): PersistedState {
       csvOptions,
       convertTargetFormat,
       mockDataCount,
-      version: 3,
+      version: 4,
       historyEnabled,
       workspaceHistoryByMode,
       lastMode,
@@ -586,7 +708,7 @@ export function useJsonToolState(mode: Mode) {
   const inputMode: InputMode = mode === 'diff' || mode === 'patch' || mode === 'merge' ? 'format' : mode;
   const isInputSyncedForMode = syncInputAcrossModes && mode !== 'schemaMock';
   const input = isInputSyncedForMode ? sharedInput : inputByMode[inputMode];
-  const csvInputLooksLikeJson = mode === 'convertCsv' && isLikelyJsonInput(input);
+  const csvInputLooksLikeJson = mode === 'convertCsv' && isLikelyStructuredInput(input);
   const autoProcessInputSize =
     mode === 'schemaValidate'
       ? input.length + schemaInput.length + schemaImportsInput.length
@@ -745,7 +867,7 @@ export function useJsonToolState(mode: Mode) {
       workspaceHistoryRestoreRef.current = true;
 
       const nextSyncInputAcrossModes = snapshot.syncInputAcrossModes;
-      const restoreOutputLanguage = snapshot.outputLanguage ?? 'json';
+      const restoreOutputLanguage = snapshot.outputLanguage ?? 'yaml';
 
       setSyncInputAcrossModesState(nextSyncInputAcrossModes);
       setOutput(snapshot.output ?? '');
@@ -1175,35 +1297,18 @@ export function useJsonToolState(mode: Mode) {
 
       try {
         if (mode === 'convert') {
-          let parsed: any;
-          try {
-            parsed = JSON.parse(customInput);
-          } catch (error: any) {
-            throw new Error(`Convert mode only accepts valid JSON input: ${error.message}`);
-          }
-
-          setConvertSourceFormat('json');
-          const sourceLabel = 'JSON';
+          const parsed = parseStructuredInput(customInput);
+          const sourceFormat = inferStructuredSourceFormat(customInput);
+          setConvertSourceFormat(sourceFormat);
+          const sourceLabel = sourceFormat.toUpperCase();
           let targetLabel = '';
           let minifyApplied = false;
 
-          if (convertTargetFormat === 'yaml') {
-            targetLabel = 'YAML';
-            setOutputLanguage('yaml');
-            if (action === 'minify') {
-              minifyApplied = true;
-              setOutput(
-                YAML.stringify(parsed, {
-                  collectionStyle: 'flow',
-                  flowCollectionPadding: false,
-                  lineWidth: 0,
-                  minContentWidth: 0,
-                  simpleKeys: true,
-                }),
-              );
-            } else {
-              setOutput(YAML.stringify(parsed));
-            }
+          if (convertTargetFormat === 'json') {
+            targetLabel = 'JSON';
+            setOutputLanguage('json');
+            minifyApplied = action === 'minify';
+            setOutput(JSON.stringify(parsed, null, minifyApplied ? 0 : 2));
           } else if (convertTargetFormat === 'xml') {
             targetLabel = 'XML';
             setOutputLanguage('xml');
@@ -1240,12 +1345,12 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'query') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
-          const parsed = JSON.parse(customInput);
+          setOutputLanguage('yaml');
+          const parsed = parseStructuredInput(customInput);
 
           try {
-            const result = JSONPath({ path: jsonPath, json: parsed });
-            setOutput(JSON.stringify(result, null, 2));
+            const result = JSONPath({ path: jsonPath, json: parsed as any }) as unknown[];
+            setOutput(stringifyAsYaml(result));
             setErrorStatus({ message: `Query matched ${result?.length || 0} items`, isError: false });
           } catch (error: any) {
             setErrorStatus({ message: `Invalid JSONPath: ${error.message}`, isError: true });
@@ -1256,22 +1361,22 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'schemaGenerate') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
-          const parsed = JSON.parse(customInput);
+          setOutputLanguage('yaml');
+          const parsed = parseStructuredInput(customInput);
           const schema = generateJsonSchemaFromSample(parsed);
-          setOutput(JSON.stringify(schema, null, 2));
-          setErrorStatus({ message: 'Generated JSON Schema', isError: false });
+          setOutput(stringifyAsYaml(schema));
+          setErrorStatus({ message: 'Generated schema', isError: false });
           return;
         }
 
         if (mode === 'schemaMock') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
-          const schema = JSON.parse(customInput);
+          setOutputLanguage('yaml');
+          const schema = parseStructuredInput(customInput);
           const mockData = generateMockDataFromSchema(schema, {
             count: mockDataCount,
           });
-          setOutput(JSON.stringify(mockData, null, 2));
+          setOutput(stringifyAsYaml(mockData));
           setErrorStatus({
             message: `Generated mock data (${mockDataCount} row${mockDataCount > 1 ? 's' : ''})`,
             isError: false,
@@ -1281,10 +1386,13 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'schemaValidate') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
+          setOutputLanguage('yaml');
 
-          const data = JSON.parse(customInput);
-          const schema = JSON.parse(schemaInput);
+          const data = parseStructuredInput(customInput);
+          const schema = parseStructuredInput(schemaInput);
+          if (!isObjectRecord(schema)) {
+            throw new Error('Schema must be an object');
+          }
           const importedSchemas = parseSchemaImportsInput(schemaImportsInput);
           const importedSchemaCount = countSchemaImports(importedSchemas);
           const customKeywords = schemaCustomKeywordsInput
@@ -1306,26 +1414,22 @@ export function useJsonToolState(mode: Mode) {
 
           setSchemaValidationIssues(normalizedErrors);
           setOutput(
-            JSON.stringify(
-              {
-                valid: result.valid,
-                draft: schemaDraft,
-                customKeywords,
-                importedSchemaCount,
-                errorCount: normalizedErrors.length,
-                errors: normalizedErrors,
-              },
-              null,
-              2,
-            ),
+            stringifyAsYaml({
+              valid: result.valid,
+              draft: schemaDraft,
+              customKeywords,
+              importedSchemaCount,
+              errorCount: normalizedErrors.length,
+              errors: normalizedErrors,
+            }),
           );
 
           if (result.valid) {
-            setErrorStatus({ message: `JSON is valid for schema (${schemaDraft})`, isError: false });
+            setErrorStatus({ message: `Input is valid for schema (${schemaDraft})`, isError: false });
           } else {
             const firstPath = normalizedErrors[0]?.path ?? '/';
             setErrorStatus({
-              message: `JSON is invalid (${normalizedErrors.length} errors, first path: ${firstPath})`,
+              message: `Input is invalid (${normalizedErrors.length} errors, first path: ${firstPath})`,
               isError: true,
             });
           }
@@ -1335,11 +1439,11 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'pipeline') {
           setConvertSourceFormat(null);
-          const parsed = JSON.parse(customInput);
-          const parsedSteps = pipelineStepsInput.trim() ? JSON.parse(pipelineStepsInput) : [];
+          const parsed = parseStructuredInput(customInput);
+          const parsedSteps = pipelineStepsInput.trim() ? parseStructuredInput(pipelineStepsInput) : [];
 
           if (!Array.isArray(parsedSteps)) {
-            throw new Error('Pipeline steps must be a JSON array');
+            throw new Error('Pipeline steps must be an array');
           }
 
           const pipelineResult = runJsonTransformPipeline(parsed, parsedSteps);
@@ -1354,27 +1458,23 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'privacy') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
-          const parsed = JSON.parse(customInput);
-          const rules = privacyRulesInput.trim() ? JSON.parse(privacyRulesInput) : {};
+          setOutputLanguage('yaml');
+          const parsed = parseStructuredInput(customInput);
+          const rules = privacyRulesInput.trim() ? parseStructuredInput(privacyRulesInput) : {};
           const maskedResult = maskJsonSensitiveData(parsed, rules);
 
           if (privacyPreviewMaskedOnly) {
-            setOutput(JSON.stringify(maskedResult.masked, null, 2));
+            setOutput(stringifyAsYaml(maskedResult.masked));
           } else {
             setOutput(
-              JSON.stringify(
-                {
-                  masked: maskedResult.masked,
-                  original: parsed,
-                  summary: {
-                    maskedCount: maskedResult.maskedCount,
-                    pathPatternMatches: maskedResult.pathPatternMatchCount,
-                  },
+              stringifyAsYaml({
+                masked: maskedResult.masked,
+                original: parsed,
+                summary: {
+                  maskedCount: maskedResult.maskedCount,
+                  pathPatternMatches: maskedResult.pathPatternMatchCount,
                 },
-                null,
-                2,
-              ),
+              }),
             );
           }
 
@@ -1387,28 +1487,24 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'convertCsv') {
           setConvertSourceFormat(null);
-          const customInputLooksLikeJson = isLikelyJsonInput(customInput);
+          const customInputLooksLikeStructured = isLikelyStructuredInput(customInput);
 
-          if (customInputLooksLikeJson) {
-            const parsed = JSON.parse(customInput);
+          if (customInputLooksLikeStructured) {
+            const parsed = parseStructuredInput(customInput);
             const csv = convertJsonToCsv(parsed, csvOptions);
             setOutput(csv);
             setOutputLanguage('plaintext');
             setErrorStatus({
-              message: action === 'validate' ? 'Valid JSON (Converted to CSV)' : 'Converted JSON to CSV',
+              message: action === 'validate' ? 'Valid structured data (Converted to CSV)' : 'Converted structured data to CSV',
               isError: false,
             });
           } else {
             const json = convertCsvToJson(customInput, csvOptions);
-            setOutputLanguage('json');
+            setOutputLanguage('yaml');
 
-            if (action === 'minify') {
-              setOutput(JSON.stringify(json));
-            } else {
-              setOutput(JSON.stringify(json, null, 2));
-            }
+            setOutput(stringifyAsYaml(json, action === 'minify'));
 
-            setErrorStatus({ message: 'Converted CSV to JSON', isError: false });
+            setErrorStatus({ message: 'Converted CSV to YAML', isError: false });
           }
 
           return;
@@ -1425,19 +1521,19 @@ export function useJsonToolState(mode: Mode) {
 
         if (mode === 'tree') {
           setConvertSourceFormat(null);
-          setOutputLanguage('json');
-          const parsed = JSON.parse(customInput);
-          const prettyJson = JSON.stringify(parsed, null, 2);
+          setOutputLanguage('yaml');
+          const parsed = parseStructuredInput(customInput);
+          const prettyYaml = stringifyAsYaml(parsed);
 
           if (action === 'format') {
-            setInput(prettyJson);
-            setOutput(prettyJson);
-            setErrorStatus({ message: 'Formatted input JSON', isError: false });
+            setInput(prettyYaml);
+            setOutput(prettyYaml);
+            setErrorStatus({ message: 'Formatted structured input', isError: false });
             return;
           }
 
-          setOutput(prettyJson);
-          setErrorStatus({ message: 'Valid JSON', isError: false });
+          setOutput(prettyYaml);
+          setErrorStatus({ message: 'Valid structured input', isError: false });
           return;
         }
 
@@ -1446,24 +1542,24 @@ export function useJsonToolState(mode: Mode) {
         }
 
         setConvertSourceFormat(null);
-        setOutputLanguage('json');
+        setOutputLanguage('yaml');
 
-        const parsed = JSON.parse(customInput);
+        const parsed = parseStructuredInput(customInput);
 
         if (action === 'minify') {
-          setOutput(JSON.stringify(parsed));
-          setErrorStatus({ message: 'Valid JSON (Minified)', isError: false });
+          setOutput(stringifyAsYaml(parsed, true));
+          setErrorStatus({ message: 'Valid YAML (Minified)', isError: false });
           return;
         }
 
         if (action === 'validate') {
-          setErrorStatus({ message: 'Valid JSON', isError: false });
-          setOutput(JSON.stringify(parsed, null, 2));
+          setErrorStatus({ message: 'Valid YAML', isError: false });
+          setOutput(stringifyAsYaml(parsed));
           return;
         }
 
-        setOutput(JSON.stringify(parsed, null, 2));
-        setErrorStatus({ message: 'Valid JSON (Formatted)', isError: false });
+        setOutput(stringifyAsYaml(parsed));
+        setErrorStatus({ message: 'Valid YAML (Formatted)', isError: false });
       } catch (error: any) {
         if (mode === 'schemaValidate') {
           setSchemaValidationIssues([]);
@@ -1491,13 +1587,13 @@ export function useJsonToolState(mode: Mode) {
 
   const handleGeneratePatch = useCallback(() => {
     try {
-      const original = JSON.parse(patchBaseInput);
-      const modified = JSON.parse(patchTargetInput);
+      const original = parseStructuredInput(patchBaseInput);
+      const modified = parseStructuredInput(patchTargetInput);
       const operations = generateJsonPatchOperations(original, modified);
 
-      setPatchOperationsInput(JSON.stringify(operations, null, 2));
-      setOutput(JSON.stringify(operations, null, 2));
-      setOutputLanguage('json');
+      setPatchOperationsInput(stringifyAsYaml(operations));
+      setOutput(stringifyAsYaml(operations));
+      setOutputLanguage('yaml');
       setErrorStatus({ message: `Generated ${operations.length} patch operations`, isError: false });
     } catch (error: any) {
       setErrorStatus({ message: `Patch generate error: ${error.message}`, isError: true });
@@ -1506,16 +1602,16 @@ export function useJsonToolState(mode: Mode) {
 
   const handleApplyPatch = useCallback(() => {
     try {
-      const original = JSON.parse(patchBaseInput);
-      const operations = JSON.parse(patchOperationsInput);
+      const original = parseStructuredInput(patchBaseInput);
+      const operations = parseStructuredInput(patchOperationsInput);
 
       if (!Array.isArray(operations)) {
         throw new Error('Patch operations must be an array');
       }
 
       const patched = applyJsonPatchOperations(original, operations as any[]);
-      setOutput(JSON.stringify(patched, null, 2));
-      setOutputLanguage('json');
+      setOutput(stringifyAsYaml(patched));
+      setOutputLanguage('yaml');
       setErrorStatus({ message: `Applied ${operations.length} patch operations`, isError: false });
     } catch (error: any) {
       setErrorStatus({ message: `Patch apply error: ${error.message}`, isError: true });
@@ -1524,12 +1620,12 @@ export function useJsonToolState(mode: Mode) {
 
   const handleMergeJson = useCallback(() => {
     try {
-      const left = JSON.parse(mergeLeftInput);
-      const right = JSON.parse(mergeRightInput);
+      const left = parseStructuredInput(mergeLeftInput);
+      const right = parseStructuredInput(mergeRightInput);
       const merged = mergeJsonStructures(left, right);
 
-      setOutput(JSON.stringify(merged.merged, null, 2));
-      setOutputLanguage('json');
+      setOutput(stringifyAsYaml(merged.merged));
+      setOutputLanguage('yaml');
       setErrorStatus({
         message:
           `Merged successfully | ops: ${merged.stats.operationCount}` +
@@ -1546,8 +1642,8 @@ export function useJsonToolState(mode: Mode) {
 
   const handleFormatMerge = useCallback(() => {
     try {
-      const formattedLeft = JSON.stringify(JSON.parse(mergeLeftInput), null, 2);
-      const formattedRight = JSON.stringify(JSON.parse(mergeRightInput), null, 2);
+      const formattedLeft = stringifyAsYaml(parseStructuredInput(mergeLeftInput));
+      const formattedRight = stringifyAsYaml(parseStructuredInput(mergeRightInput));
       setMergeLeftInput(formattedLeft);
       setMergeRightInput(formattedRight);
       setErrorStatus({ message: 'Formatted merge inputs', isError: false });
@@ -1569,18 +1665,18 @@ export function useJsonToolState(mode: Mode) {
 
     if (hasOriginal) {
       try {
-        nextOriginal = JSON.stringify(JSON.parse(diffOriginal), null, 2);
+        nextOriginal = stringifyAsYaml(parseStructuredInput(diffOriginal));
       } catch (error: any) {
-        setDiffParseError(`Cannot format original JSON: ${error.message}`);
+        setDiffParseError(`Cannot format original input: ${error.message}`);
         return;
       }
     }
 
     if (hasModified) {
       try {
-        nextModified = JSON.stringify(JSON.parse(diffModified), null, 2);
+        nextModified = stringifyAsYaml(parseStructuredInput(diffModified));
       } catch (error: any) {
-        setDiffParseError(`Cannot format modified JSON: ${error.message}`);
+        setDiffParseError(`Cannot format modified input: ${error.message}`);
         return;
       }
     }
@@ -1596,7 +1692,7 @@ export function useJsonToolState(mode: Mode) {
     }
 
     setOutput(patchOperationsInput);
-    setOutputLanguage('json');
+    setOutputLanguage('yaml');
     setErrorStatus(null);
   }, [mode, patchOperationsInput]);
 
@@ -1625,15 +1721,15 @@ export function useJsonToolState(mode: Mode) {
         let modifiedParsed: unknown;
 
         try {
-          originalParsed = JSON.parse(diffOriginal);
+          originalParsed = parseStructuredInput(diffOriginal);
         } catch (error: any) {
-          throw new Error(`Original JSON invalid: ${error.message}`);
+          throw new Error(`Original input invalid: ${error.message}`);
         }
 
         try {
-          modifiedParsed = JSON.parse(diffModified);
+          modifiedParsed = parseStructuredInput(diffModified);
         } catch (error: any) {
-          throw new Error(`Modified JSON invalid: ${error.message}`);
+          throw new Error(`Modified input invalid: ${error.message}`);
         }
 
         setDiffReport(generateJsonDiffReport(originalParsed, modifiedParsed, { maxDetails: diffMaxDetails }));
@@ -1927,8 +2023,8 @@ export function useJsonToolState(mode: Mode) {
     try {
       if (typeof navigator.share === 'function') {
         await navigator.share({
-          title: 'JSON Dev Tool',
-          text: `JSON Dev Tool - ${mode}`,
+          title: 'YAML Dev Tool',
+          text: `YAML Dev Tool - ${mode}`,
           url: shareUrl.toString(),
         });
         setErrorStatus({ message: 'Shared successfully', isError: false });
@@ -2008,7 +2104,7 @@ export function useJsonToolState(mode: Mode) {
     try {
       const text = await file.text();
       setMergeLeftInput(text);
-      setErrorStatus({ message: `Loaded left JSON from ${file.name}`, isError: false });
+      setErrorStatus({ message: `Loaded left input from ${file.name}`, isError: false });
     } catch {
       setErrorStatus({ message: `Failed to read ${file.name}`, isError: true });
     }
@@ -2018,7 +2114,7 @@ export function useJsonToolState(mode: Mode) {
     try {
       const text = await file.text();
       setMergeRightInput(text);
-      setErrorStatus({ message: `Loaded right JSON from ${file.name}`, isError: false });
+      setErrorStatus({ message: `Loaded right input from ${file.name}`, isError: false });
     } catch {
       setErrorStatus({ message: `Failed to read ${file.name}`, isError: true });
     }
@@ -2052,7 +2148,7 @@ export function useJsonToolState(mode: Mode) {
     }
 
     const nextState: PersistedState = {
-      version: 3,
+      version: 4,
       sharedInput,
       inputByMode,
       syncInputAcrossModes,

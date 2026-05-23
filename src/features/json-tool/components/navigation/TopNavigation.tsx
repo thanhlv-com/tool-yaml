@@ -45,9 +45,9 @@ type ModeOption = {
 
 const MODE_OPTIONS: ModeOption[] = [
   { value: 'format', label: 'Editor', icon: AlignLeft },
-  { value: 'diff', label: 'JSON Diff', icon: SplitSquareHorizontal },
+  { value: 'diff', label: 'YAML Diff', icon: SplitSquareHorizontal },
   { value: 'merge', label: 'Merge', icon: GitMerge },
-  { value: 'query', label: 'Path Query', icon: SearchCode },
+  { value: 'query', label: 'YAMLPath Query', icon: SearchCode },
   { value: 'pipeline', label: 'Pipeline', icon: Wand2 },
   { value: 'privacy', label: 'Privacy', icon: Lock },
   { value: 'tree', label: 'Tree', icon: GitBranch },
@@ -105,7 +105,7 @@ export function TopNavigation({
           <div className="w-6 h-6 bg-blue-500 rounded flex items-center justify-center font-bold text-white text-xs shrink-0">
             <Braces className="w-3.5 h-3.5" />
           </div>
-          <span className="font-semibold tracking-tight text-[#111827] dark:text-white truncate">JSON Dev Tool</span>
+          <span className="font-semibold tracking-tight text-[#111827] dark:text-white truncate">YAML Dev Tool</span>
         </div>
         <div className="flex items-center gap-2 sm:gap-4">
           <label className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6B7280] dark:text-[#9AA0A6]">

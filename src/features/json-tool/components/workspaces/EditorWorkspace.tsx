@@ -265,16 +265,16 @@ export function EditorWorkspace({
 
   const leftLabel =
     mode === 'convert'
-      ? 'INPUT_SOURCE.json'
+      ? 'INPUT_SOURCE.yaml'
       : mode === 'schemaGenerate'
-        ? 'SAMPLE_JSON'
+        ? 'SAMPLE_YAML'
         : mode === 'schemaMock'
-          ? 'JSON_SCHEMA'
+          ? 'YAML_SCHEMA'
         : mode === 'convertCsv'
-          ? 'INPUT.json/csv'
+          ? 'INPUT.yaml/json/csv'
           : mode === 'escape'
-            ? 'RAW_TEXT_OR_JSON_STRING'
-            : 'INPUT_SOURCE.json';
+            ? 'RAW_TEXT_OR_ESCAPED_STRING'
+            : 'INPUT_SOURCE.yaml';
   const rightLabel =
     mode === 'query'
       ? 'QUERY RESULT'
@@ -289,14 +289,14 @@ export function EditorWorkspace({
             : 'PRETTY VIEW';
   const inputLanguage: StructuredLanguage =
     mode === 'convert'
-      ? 'json'
+      ? 'yaml'
       : mode === 'convertCsv'
         ? csvInputLooksLikeJson
-          ? 'json'
+          ? 'yaml'
           : 'plaintext'
         : mode === 'escape'
           ? 'plaintext'
-          : 'json';
+          : 'yaml';
   const outputMonacoLanguage: StructuredLanguage = outputLanguage === 'plaintext' ? 'plaintext' : outputLanguage;
 
   const refreshInputDecorations = useCallback(() => {

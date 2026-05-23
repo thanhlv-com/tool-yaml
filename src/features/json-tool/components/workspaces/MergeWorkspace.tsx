@@ -22,13 +22,13 @@ export function MergeWorkspace({
     <div className="col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 min-h-0">
       <section className="flex min-h-[220px] md:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] md:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-          <span>LEFT_JSON</span>
+          <span>LEFT_YAML</span>
           <span>BASE</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={mergeLeftInput}
             onChange={(value) => onMergeLeftInputChange(value || '')}
@@ -48,13 +48,13 @@ export function MergeWorkspace({
 
       <section className="flex min-h-[220px] md:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] xl:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-          <span>RIGHT_JSON</span>
+          <span>RIGHT_YAML</span>
           <span>INCOMING</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={mergeRightInput}
             onChange={(value) => onMergeRightInputChange(value || '')}
@@ -80,7 +80,7 @@ export function MergeWorkspace({
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={output}
             options={{

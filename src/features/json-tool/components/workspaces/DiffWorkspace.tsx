@@ -29,13 +29,13 @@ export function DiffWorkspace({
     if (!diffReport) {
       return (
         <div className="text-xs font-mono text-[#6B7280] dark:text-[#808080]">
-          Provide valid JSON in both panes to get detailed path-by-path diff analysis.
+          Provide valid YAML or JSON in both panes to get detailed path-by-path diff analysis.
         </div>
       );
     }
 
     if (diffReport.equal) {
-      return <div className="text-xs font-mono text-emerald-400">Both JSON documents are equivalent.</div>;
+      return <div className="text-xs font-mono text-emerald-400">Both YAML/JSON documents are equivalent.</div>;
     }
 
     return (
@@ -66,12 +66,12 @@ export function DiffWorkspace({
         <div className="grid grid-rows-2 h-full md:hidden">
           <section className="flex flex-col border-b border-[#D8DEE6] dark:border-[#262626]">
             <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-              <span>ORIGINAL_JSON</span>
+              <span>ORIGINAL_YAML</span>
             </div>
             <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
               <Editor
                 height="100%"
-                language="json"
+                language="yaml"
                 theme={theme}
                 value={diffOriginal}
                 onChange={(value) => onDiffOriginalChange(value || '')}
@@ -91,12 +91,12 @@ export function DiffWorkspace({
 
           <section className="flex flex-col">
             <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-              <span>MODIFIED_JSON</span>
+              <span>MODIFIED_YAML</span>
             </div>
             <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
               <Editor
                 height="100%"
-                language="json"
+                language="yaml"
                 theme={theme}
                 value={diffModified}
                 onChange={(value) => onDiffModifiedChange(value || '')}
@@ -118,7 +118,7 @@ export function DiffWorkspace({
         <div className="hidden md:block h-full">
           <DiffEditor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             original={diffOriginal}
             modified={diffModified}

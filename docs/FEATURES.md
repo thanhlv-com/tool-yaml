@@ -1,4 +1,4 @@
-# JSON Dev Tool - Current Features (Code-First)
+# YAML Dev Tool - Current Features (Code-First)
 
 Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src/features/json-tool/`.
 
@@ -18,17 +18,17 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 | `format` | `/editor` | Format/minify/validate JSON |
 | `diff` | `/diff` | So sánh original/modified JSON + diff details |
 | `merge` | `/merge` | Merge hai JSON cấu trúc |
-| `query` | `/query` | JSONPath query |
+| `query` | `/query` | Path query |
 | `pipeline` | `/pipeline` | Chạy chuỗi transform steps |
 | `privacy` | `/privacy` | Mask dữ liệu nhạy cảm |
 | `tree` | `/tree` | Tree explorer + path inspector |
 | `convert` | `/convert` | JSON -> YAML/XML/Properties/TypeScript DTO/Java DTO |
-| `schemaGenerate` | `/schema-generate` | Sinh JSON Schema từ sample JSON |
-| `schemaMock` | `/schema-mock` | Sinh mock data từ JSON Schema |
-| `schemaValidate` | `/schema-validate` | Validate JSON theo JSON Schema |
+| `schemaGenerate` | `/schema-generate` | Sinh Schema từ sample JSON |
+| `schemaMock` | `/schema-mock` | Sinh mock data từ Schema |
+| `schemaValidate` | `/schema-validate` | Validate JSON theo Schema |
 | `convertCsv` | `/csv` | Chuyển đổi JSON <-> CSV/TSV |
 | `escape` | `/escape` | Escape/unescape text JSON string |
-| `patch` | `/patch` | Generate/apply JSON Patch (RFC 6902) |
+| `patch` | `/patch` | Generate/apply Patch (RFC 6902) |
 
 ## 3. State, persistence, share
 
@@ -62,18 +62,18 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 ### 6.2 Diff
 
 - Desktop dùng Monaco `DiffEditor` side-by-side.
-- Mobile chuyển thành 2 editor stack (`ORIGINAL_JSON`, `MODIFIED_JSON`) để dễ thao tác màn hình hẹp.
+- Mobile chuyển thành 2 editor stack (`ORIGINAL_YAML`, `MODIFIED_YAML`) để dễ thao tác màn hình hẹp.
 - Có diff summary (`+/-/~`) và danh sách diff details theo path.
 
 ### 6.3 Merge
 
-- Input: `LEFT_JSON` + `RIGHT_JSON`.
+- Input: `LEFT_YAML` + `RIGHT_YAML`.
 - Output: `MERGED_RESULT`.
 - Merge thống kê: `ops`, `+keys`, `overwrite`, `+array`, `type-conflict`.
 
 ### 6.4 Patch
 
-- Input: `BASE_JSON`, `TARGET_JSON`, `PATCH_OPERATIONS`.
+- Input: `BASE_YAML`, `TARGET_YAML`, `PATCH_OPERATIONS`.
 - Action:
   - `Generate Patch`: sinh operations từ base/target.
   - `Apply Patch`: áp operations lên base.
@@ -82,14 +82,14 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 ### 6.5 Tree
 
 - Parse JSON input và hiển thị tree object/array.
-- Cho phép jump node bằng JSON Pointer (`/a/0/b`) hoặc JSONPath (`$.a[0].b`).
+- Cho phép jump node bằng JSON Pointer (`/a/0/b`) hoặc Path (`$.a[0].b`).
 - Inspector hiển thị pointer, jsonpath, type, size, value preview.
 
 ### 6.6 Pipeline
 
 - Input gồm `PIPELINE_INPUT` và `PIPELINE_STEPS` (JSON array).
 - Step types hỗ trợ:
-  - `query` (`path` JSONPath)
+  - `query` (`path` Path)
   - `set` (`path` JSON Pointer, `value`)
   - `remove` (`path` JSON Pointer)
   - `pick` (`paths` JSON Pointer array)
@@ -102,7 +102,7 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 - Input gồm `PRIVACY_INPUT` và `MASK_RULES`.
 - Rule config hỗ trợ:
   - `keys`: danh sách tên field nhạy cảm (match theo lowercase key)
-  - `jsonPathPatterns`: danh sách JSONPath cần mask
+  - `jsonPathPatterns`: danh sách Path cần mask
   - `maskText`: text thay thế
   - `keepStartVisible`, `keepEndVisible`: giữ ký tự đầu/cuối
 - Có toggle `Masked-only preview`:
@@ -111,16 +111,16 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 
 ### 6.8 Convert
 
-- Chỉ chấp nhận input JSON hợp lệ.
-- Target: YAML, XML, Properties, TypeScript DTO, Java DTO.
-- Download name đổi theo target (`result.yaml`, `result.xml`, `result.properties`, `RootDto.ts`, `RootDto.java`).
+- Chấp nhận input YAML/JSON hợp lệ.
+- Target: JSON, XML, Properties, TypeScript DTO, Java DTO.
+- Download name đổi theo target (`result.json`, `result.xml`, `result.properties`, `RootDto.ts`, `RootDto.java`).
 
 ### 6.9 Schema Generate / Mock / Validate
 
 - `/schema-generate`: sinh schema từ sample JSON.
 - `/schema-mock`: sinh mock data theo schema, có `Rows` (1..200), hỗ trợ `$ref` local, `oneOf/anyOf/allOf`, enum/const/default/format.
 - `/schema-validate`:
-  - Input gồm `JSON_DATA`, `JSON_SCHEMA`, `SCHEMA_IMPORTS`.
+  - Input gồm `YAML_DATA`, `YAML_SCHEMA`, `SCHEMA_IMPORTS`.
   - Draft hỗ trợ: `draft-07`, `2019-09`, `2020-12`.
   - Hỗ trợ custom keywords và imported schemas (array hoặc map).
   - Có `ERROR_PANEL` hiển thị issue list.

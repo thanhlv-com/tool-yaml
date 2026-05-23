@@ -21,7 +21,7 @@ export function DiffActionBar({ diffReport, diffParseError, errorStatus, onForma
       ? diffReport.equal
         ? 'No differences detected'
         : `Ops: ${diffReport.operationCount} | +${diffReport.summary.added} -${diffReport.summary.removed} ~${diffReport.summary.changed}`
-      : 'Provide valid JSON in both panes to analyze diff details';
+      : 'Provide valid YAML or JSON in both panes to analyze diff details';
 
   const statusClassName = errorStatus
     ? errorStatus.isError

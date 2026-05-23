@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://json-tools.thanhlv.com/sitemap.xml
+Sitemap: https://yaml-tools.thanhlv.com/sitemap.xml

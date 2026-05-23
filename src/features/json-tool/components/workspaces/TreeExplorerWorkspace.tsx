@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { JSONPath } from 'jsonpath-plus';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import YAML from 'yaml';
 import type { ThemeMode } from '../../types';
 
 type JsonPathSegment = string | number;
@@ -233,7 +234,7 @@ export function TreeExplorerWorkspace({
       }
 
       return {
-        value: JSON.parse(input) as unknown,
+        value: YAML.parse(input) as unknown,
         error: null as string | null,
         isEmpty: false,
       };
@@ -320,7 +321,7 @@ export function TreeExplorerWorkspace({
 
   const handleSelectByPathInput = useCallback(() => {
     if (parsed.error || parsed.isEmpty) {
-      setPathError('Input JSON chưa hợp lệ.');
+      setPathError('Input YAML chưa hợp lệ.');
       return;
     }
 
@@ -416,13 +417,13 @@ export function TreeExplorerWorkspace({
     <>
       <section className="flex min-h-[260px] md:min-h-0 flex-col border-b border-[#D8DEE6] dark:border-[#262626] md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-4 py-2 bg-[#FFFFFF] dark:bg-[#121214] text-[10px] font-mono text-[#6B7280] dark:text-[#606060] border-b border-[#D8DEE6] dark:border-[#262626]">
-          <span>JSON_INPUT</span>
+          <span>YAML_INPUT</span>
           <span>UTF-8</span>
         </div>
         <div className="flex-1 bg-[#F7F8FA] dark:bg-[#0F0F11]">
           <Editor
             height="100%"
-            language="json"
+            language="yaml"
             theme={theme}
             value={input}
             onChange={(value) => onInputChange(value || '')}
@@ -464,7 +465,7 @@ export function TreeExplorerWorkspace({
         {parsed.error ? (
           <div className="p-4 text-xs text-red-400 font-mono">Parse Error: {parsed.error}</div>
         ) : parsed.isEmpty ? (
-          <div className="p-4 text-xs text-[#6B7280] dark:text-[#808080]">Nhập JSON để xem tree explorer.</div>
+          <div className="p-4 text-xs text-[#6B7280] dark:text-[#808080]">Nhập YAML để xem tree explorer.</div>
         ) : (
           <>
             <div className="flex-1 min-h-[180px] overflow-auto p-2">{renderTreeNode(parsed.value, [], 0)}</div>
