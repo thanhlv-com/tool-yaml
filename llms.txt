@@ -1,0 +1,21 @@
+# YAML Dev Tool
+
+- Canonical site: https://yaml-tools.thanhlv.com/
+- Main app route: https://yaml-tools.thanhlv.com/editor
+- Purpose: browser-based YAML utilities for formatting, diff, merge, query, schema, CSV, privacy masking, pipeline transforms, and patch operations.
+
+## Primary routes
+- /editor
+- /diff
+- /merge
+- /query
+- /pipeline
+- /privacy
+- /tree
+- /convert
+- /schema-generate
+- /schema-mock
+- /schema-validate
+- /csv
+- /escape
+- /patch
