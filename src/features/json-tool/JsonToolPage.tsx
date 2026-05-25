@@ -146,7 +146,6 @@ export function JsonToolPage() {
     handlePipelineStepsEditorValidation,
     handlePrivacyRulesEditorValidation,
     handleFormat,
-    handleMinify,
     handleValidate,
     handleGeneratePatch,
     handleApplyPatch,
@@ -258,7 +257,6 @@ export function JsonToolPage() {
               onJsonPathChange={setJsonPath}
               onConvertTargetFormatChange={setConvertTargetFormat}
               onFormat={handleFormat}
-              onMinify={handleMinify}
               onValidate={handleValidate}
               onShare={handleShare}
               onCopy={copyToClipboard}

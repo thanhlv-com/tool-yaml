@@ -45,4 +45,4 @@ export type SchemaValidationIssue = {
   keyword: string;
 };
 
-export type ProcessAction = 'format' | 'minify' | 'validate' | 'convert';
+export type ProcessAction = 'format' | 'validate' | 'convert';

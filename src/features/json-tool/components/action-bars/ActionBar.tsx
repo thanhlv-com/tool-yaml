@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Copy,
   Download,
-  Minimize2,
   Share2,
   Upload,
   XCircle,
@@ -37,7 +36,6 @@ type ActionBarProps = {
   onJsonPathChange: (value: string) => void;
   onConvertTargetFormatChange: (value: ConvertTargetFormat) => void;
   onFormat: () => void;
-  onMinify: () => void;
   onValidate: () => void;
   onShare: () => void;
   onCopy: (text: string) => void;
@@ -78,7 +76,6 @@ export function ActionBar({
   onJsonPathChange,
   onConvertTargetFormatChange,
   onFormat,
-  onMinify,
   onValidate,
   onShare,
   onCopy,
@@ -104,7 +101,6 @@ export function ActionBar({
     mode === 'escape' ||
     mode === 'pipeline' ||
     mode === 'privacy';
-  const hideMinify = hideFormat || mode === 'tree';
 
   const actionLabel =
     mode === 'schemaGenerate'
@@ -162,14 +158,6 @@ export function ActionBar({
             className="px-3 py-1 flex items-center gap-1.5 text-xs font-medium rounded border border-[#C7D0DB] dark:border-[#333] hover:border-blue-500 bg-[#FFFFFF] dark:bg-[#1F1F21] transition-colors"
           >
             <AlignLeft className="w-3.5 h-3.5" /> Format
-          </button>
-        )}
-        {!hideMinify && (
-          <button
-            onClick={onMinify}
-            className="px-3 py-1 flex items-center gap-1.5 text-xs font-medium rounded border border-[#C7D0DB] dark:border-[#333] hover:border-blue-500 bg-[#FFFFFF] dark:bg-[#1F1F21] transition-colors"
-          >
-            <Minimize2 className="w-3.5 h-3.5" /> Minify
           </button>
         )}
         <button

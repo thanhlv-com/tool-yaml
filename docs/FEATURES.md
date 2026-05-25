@@ -15,7 +15,7 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 
 | Mode | Route canonical | Mô tả |
 | --- | --- | --- |
-| `format` | `/editor` | Format/minify/validate JSON |
+| `format` | `/editor` | Format/validate YAML |
 | `diff` | `/diff` | So sánh original/modified JSON + diff details |
 | `merge` | `/merge` | Merge hai JSON cấu trúc |
 | `query` | `/query` | Path query |
@@ -49,7 +49,6 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 
 - `Ctrl/Cmd + Enter`: chạy action chính của mode.
 - `Ctrl/Cmd + Shift + F`: format (mode phù hợp).
-- `Ctrl/Cmd + Shift + M`: minify (mode phù hợp).
 
 ## 6. Hành vi từng nhóm mode
 
@@ -87,7 +86,7 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
 
 ### 6.6 Pipeline
 
-- Input gồm `PIPELINE_INPUT` và `PIPELINE_STEPS` (JSON array).
+- Input gồm `PIPELINE_INPUT` và `PIPELINE_STEPS` (YAML array).
 - Step types hỗ trợ:
   - `query` (`path` Path)
   - `set` (`path` JSON Pointer, `value`)
@@ -95,7 +94,7 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
   - `pick` (`paths` JSON Pointer array)
   - `mask` (`rules` tương thích privacy config)
   - `convert` (`target`: `json|yaml|xml|properties`)
-- Output có thể là JSON/YAML/XML/Properties tùy step convert cuối cùng.
+- Mặc định output là YAML; có thể đổi sang JSON/XML/Properties qua step `convert`.
 
 ### 6.7 Privacy
 
@@ -139,7 +138,7 @@ Tài liệu này mô tả hành vi thực tế theo code hiện tại trong `src
   - Mode thường: `Open` input.
   - Patch: `Open Base`, `Open Target`, `Open Patch`.
   - Merge: `Open Left`, `Open Right`.
-- Download tên file theo mode/output language (`.json`, `.yaml`, `.xml`, `.properties`, `.csv`, `.tsv`, `.txt`, `patch-result.json`).
+- Download tên file theo mode/output language (`.json`, `.yaml`, `.xml`, `.properties`, `.csv`, `.tsv`, `.txt`, `patch-result.yaml`).
 
 ## 8. Responsive và PWA
 

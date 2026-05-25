@@ -14,7 +14,7 @@ type ModeSeoConfig = {
 const MODE_SEO: Record<Mode, ModeSeoConfig> = {
   format: {
     title: 'YAML Editor & Validator',
-    description: 'Format, minify, and validate YAML instantly in a fast online editor.',
+    description: 'Format and validate YAML instantly in a fast online editor.',
   },
   diff: {
     title: 'YAML Diff Tool',

@@ -2165,7 +2165,7 @@ function pickValuesByPointers(source: unknown, pointers: string[]): unknown {
 
 export function runJsonTransformPipeline(input: unknown, rawSteps: unknown[]): TransformPipelineResult {
   let current = cloneJsonValue(input);
-  let targetFormat: PipelineTargetFormat = 'json';
+  let targetFormat: PipelineTargetFormat = 'yaml';
   const stepMessages: string[] = [];
 
   rawSteps.forEach((rawStep, stepIndex) => {

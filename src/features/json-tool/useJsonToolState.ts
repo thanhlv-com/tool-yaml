@@ -120,10 +120,14 @@ const DEFAULT_MERGE_RIGHT_INPUT = `service:
   timeout: 3000
 meta:
   version: 2.0.0`;
-const DEFAULT_PIPELINE_STEPS_INPUT = `- type: query
+const LEGACY_DEFAULT_PIPELINE_STEPS_INPUT = `- type: query
   path: $.features[*]
 - type: convert
   target: json`;
+const DEFAULT_PIPELINE_STEPS_INPUT = `- type: query
+  path: $.features[*]
+- type: convert
+  target: yaml`;
 const DEFAULT_PRIVACY_RULES_INPUT = `keys:
   - password
   - token
@@ -465,17 +469,7 @@ function inferStructuredSourceFormat(value: string): ConvertSourceFormat {
   }
 }
 
-function stringifyAsYaml(value: unknown, minify = false): string {
-  if (minify) {
-    return YAML.stringify(value, {
-      collectionStyle: 'flow',
-      flowCollectionPadding: false,
-      lineWidth: 0,
-      minContentWidth: 0,
-      simpleKeys: true,
-    });
-  }
-
+function stringifyAsYaml(value: unknown): string {
   return YAML.stringify(value);
 }
 
@@ -635,6 +629,12 @@ function loadPersistedState(): PersistedState {
       typeof parsed.historyEnabled === 'boolean' ? parsed.historyEnabled : defaults.historyEnabled;
     const workspaceHistoryByMode = normalizeWorkspaceHistoryByMode(parsed.workspaceHistoryByMode);
     const mockDataCount = normalizeMockDataCount(parsed.mockDataCount);
+    const pipelineStepsInput =
+      typeof parsed.pipelineStepsInput === 'string'
+        ? parsed.pipelineStepsInput === LEGACY_DEFAULT_PIPELINE_STEPS_INPUT
+          ? DEFAULT_PIPELINE_STEPS_INPUT
+          : parsed.pipelineStepsInput
+        : defaults.pipelineStepsInput;
 
     return {
       ...defaults,
@@ -643,6 +643,7 @@ function loadPersistedState(): PersistedState {
       csvOptions,
       convertTargetFormat,
       mockDataCount,
+      pipelineStepsInput,
       version: 4,
       historyEnabled,
       workspaceHistoryByMode,
@@ -696,6 +697,12 @@ export function useJsonToolState(mode: Mode) {
   const [workspaceHistoryByMode, setWorkspaceHistoryByMode] = useState<WorkspaceHistoryByMode>(
     initialState.workspaceHistoryByMode,
   );
+
+  useEffect(() => {
+    if (pipelineStepsInput === LEGACY_DEFAULT_PIPELINE_STEPS_INPUT) {
+      setPipelineStepsInput(DEFAULT_PIPELINE_STEPS_INPUT);
+    }
+  }, [pipelineStepsInput]);
 
   const inputEditorRef = useRef<any>(null);
   const outputEditorRef = useRef<any>(null);
@@ -1302,20 +1309,17 @@ export function useJsonToolState(mode: Mode) {
           setConvertSourceFormat(sourceFormat);
           const sourceLabel = sourceFormat.toUpperCase();
           let targetLabel = '';
-          let minifyApplied = false;
 
           if (convertTargetFormat === 'json') {
             targetLabel = 'JSON';
             setOutputLanguage('json');
-            minifyApplied = action === 'minify';
-            setOutput(JSON.stringify(parsed, null, minifyApplied ? 0 : 2));
+            setOutput(JSON.stringify(parsed, null, 2));
           } else if (convertTargetFormat === 'xml') {
             targetLabel = 'XML';
             setOutputLanguage('xml');
-            minifyApplied = action === 'minify';
             setOutput(
               convertJsonToXml(parsed, {
-                pretty: action !== 'minify',
+                pretty: true,
                 rootName: 'root',
               }),
             );
@@ -1335,8 +1339,6 @@ export function useJsonToolState(mode: Mode) {
 
           if (action === 'validate') {
             setErrorStatus({ message: `Valid ${sourceLabel} (Converted to ${targetLabel})`, isError: false });
-          } else if (action === 'minify' && minifyApplied) {
-            setErrorStatus({ message: `Converted ${sourceLabel} to ${targetLabel} (Minified)`, isError: false });
           } else {
             setErrorStatus({ message: `Converted ${sourceLabel} to ${targetLabel}`, isError: false });
           }
@@ -1501,9 +1503,7 @@ export function useJsonToolState(mode: Mode) {
           } else {
             const json = convertCsvToJson(customInput, csvOptions);
             setOutputLanguage('yaml');
-
-            setOutput(stringifyAsYaml(json, action === 'minify'));
-
+            setOutput(stringifyAsYaml(json));
             setErrorStatus({ message: 'Converted CSV to YAML', isError: false });
           }
 
@@ -1545,12 +1545,6 @@ export function useJsonToolState(mode: Mode) {
         setOutputLanguage('yaml');
 
         const parsed = parseStructuredInput(customInput);
-
-        if (action === 'minify') {
-          setOutput(stringifyAsYaml(parsed, true));
-          setErrorStatus({ message: 'Valid YAML (Minified)', isError: false });
-          return;
-        }
 
         if (action === 'validate') {
           setErrorStatus({ message: 'Valid YAML', isError: false });
@@ -1778,20 +1772,6 @@ export function useJsonToolState(mode: Mode) {
           processJson('format');
         }
       }
-
-      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'm') {
-        event.preventDefault();
-        if (
-          mode !== 'patch' &&
-          mode !== 'merge' &&
-          mode !== 'tree' &&
-          mode !== 'pipeline' &&
-          mode !== 'privacy' &&
-          mode !== 'schemaMock'
-        ) {
-          processJson('minify');
-        }
-      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -1886,7 +1866,6 @@ export function useJsonToolState(mode: Mode) {
   );
 
   const handleFormat = useCallback(() => processJson('format'), [processJson]);
-  const handleMinify = useCallback(() => processJson('minify'), [processJson]);
   const handleValidate = useCallback(() => processJson('validate'), [processJson]);
 
   const handleExpandAll = useCallback(() => {
@@ -2292,7 +2271,6 @@ export function useJsonToolState(mode: Mode) {
     handlePipelineStepsEditorValidation,
     handlePrivacyRulesEditorValidation,
     handleFormat,
-    handleMinify,
     handleValidate,
     handleGeneratePatch,
     handleApplyPatch,

@@ -9,10 +9,10 @@ type ModeGuide = {
 const MODE_GUIDES: Record<Mode, ModeGuide> = {
   format: {
     title: 'Editor Guide',
-    purpose: 'Format, minify, and validate YAML quickly while keeping a clean output pane.',
+    purpose: 'Format and validate YAML quickly while keeping a clean output pane.',
     steps: [
       'Paste YAML into the input editor.',
-      'Click Format, Minify, or Validate based on your goal.',
+      'Click Format or Validate based on your goal.',
       'Review output, then use Share, Copy, or Down to export.',
     ],
   },
